@@ -1,0 +1,397 @@
+/* نفس ألوان وخطوط البرنامج (Theme.kt): ورق رمادي وحبر أسود، وسطر الدفتر الأحمر بين «أديته» و«أخدت» */
+@font-face { font-family: Alexandria; src: url(alexandria.woff) format('woff'); font-weight: 400 900; font-display: swap }
+@font-face { font-family: Plex; src: url(plex.woff) format('woff'); font-weight: 400; font-display: swap }
+@font-face { font-family: Plex; src: url(plex-bold.woff) format('woff'); font-weight: 600; font-display: swap }
+:root { --p0: #338ced; --p1: #e76624; --p2: #00a888; --p3: #d28e05; --p4: #e24d8b; --p5: #9887ef; color-scheme: dark; --bg: #000; --card: #181818; --sunk: #2a2a2a; --line: #353535; --text: #f2f2f2; --muted: #a6a6a6; --ink: #e4e4e4; --on: #111; --soft: #303030; --lak: #4fb070; --alek: #e5705f; --gave: #e8c23f; --spend: #ef7f53; --income: #4cc3d0; --move: #6f9aee; --age: #b49cff; --margin: #6e453d }
+[data-theme=light] { --p0: #257de0; --p1: #f47230; --p2: #00b894; --p3: #f2a600; --p4: #ee7fac; --p5: #6a4ce2; color-scheme: light; --bg: #dfdfdf; --card: #f6f6f6; --sunk: #d2d2d2; --line: #c4c4c4; --text: #111; --muted: #545454; --ink: #1c1c1c; --on: #f6f6f6; --soft: #dadada; --lak: #146032; --alek: #a3301f; --gave: #8f6900; --spend: #b5401b; --income: #00768c; --move: #2a4db0; --age: #5b3cc4; --margin: #b98a80 }
+*, ::before, ::after { box-sizing: border-box }
+html { background: var(--bg); color: var(--text); font: 400 16px/1.6 Plex, 'Segoe UI', Tahoma, sans-serif; -webkit-text-size-adjust: 100%; scrollbar-color: var(--line) transparent }
+body { margin: 0; min-height: 100dvh }
+h1, h2, p { margin: 0 }
+h1 { font: 600 22px/1.4 Alexandria, Plex, sans-serif; text-wrap: balance }
+h2 { font: 600 17px/1.4 Alexandria, Plex, sans-serif; margin: 22px 8px 8px }
+b, strong { font-weight: 600 }
+a { color: inherit; text-underline-offset: 4px }
+button, input, select { font: inherit; color: inherit; border: 0; background: none; border-radius: 12px; min-width: 0 }
+button { cursor: pointer; padding: 0 }
+button:disabled { opacity: .5; cursor: default }
+[hidden] { display: none !important }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.dim { color: var(--muted) }
+.lak { color: var(--lak) } .alek { color: var(--alek) }
+small, .small { font-size: 13.5px; line-height: 1.55; color: var(--muted) }
+small.alek { color: var(--alek) }
+.k1 { color: var(--gave) } .k-1 { color: var(--lak) } .k2 { color: var(--spend) } .k3 { color: var(--income) } .k4 { color: var(--move) }
+/* كل نوع معاملة بلونه: صبغة خفيفة وشريط من أول السطر، زي كروت البرنامج */
+.h1 { --hue: var(--gave) } .h-1 { --hue: var(--lak) } .hx { --hue: var(--alek) } .h2 { --hue: var(--spend) } .h3 { --hue: var(--income) } .h4 { --hue: var(--move) }
+.card.hue, .row.hue, tr.hue { background: color-mix(in srgb, var(--hue) 14%, var(--card)) } .card.hue, .row.hue, tr.hue > :first-child { box-shadow: inset -4px 0 0 var(--hue) }
+.people, .card.cards { display: grid; gap: 8px; align-content: start; background: none; border-radius: 16px } .people > .row, .cards > .row { border: 0; border-radius: 16px } .people > .row:not(.hue) { background: var(--card) }
+.sms { display: flex; gap: 6px; font-size: 13.5px; line-height: 1.55; color: var(--muted) } .sms .ic { width: 16px !important; height: 16px !important; margin: 3px 0 0 !important } .sms span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere }
+.sms mark.fee { background: none; color: var(--move); font-weight: 600 }
+.tie { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--move) } .tie .ic { width: 15px !important; height: 15px !important; margin: 0 !important }
+.sms.full { font-size: 15px; color: var(--text); background: var(--card); border-radius: 14px; padding: 12px 14px; user-select: text } .sms.full span { display: inline; white-space: pre-line }
+.prt { display: none }
+.grow { flex: 1 }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.ar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none; color: var(--lak); background: color-mix(in srgb, currentColor 18%, transparent) } .ar1 { color: var(--alek) }
+.m { white-space: nowrap; font-weight: 700; font-family: Alexandria, Plex, sans-serif; font-variant-numeric: tabular-nums }
+.m i { font: 400 .8em Plex, sans-serif }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 14px; background: var(--ink); color: var(--on); font-weight: 600; white-space: nowrap }
+.btn.soft { background: var(--soft); color: var(--text) } [data-theme=light] .btn.soft { background: var(--card) }
+.btn.f1 { background: #e8c23f; color: #111 } .btn.f-1 { background: #4fb070; color: #111 }
+.btn.danger { background: none; color: var(--alek) }
+.btn:hover:not(:disabled), .icon:hover { filter: brightness(1.12) }
+.icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; flex: none }
+.icon:hover { background: var(--soft) }
+.link { min-height: 46px; padding: 0 12px; color: var(--muted) }
+.link:hover { color: var(--text) }
+.card { background: var(--card); border-radius: 20px; padding: 16px 20px }
+.empty { text-align: center; padding: 64px 24px; display: grid; gap: 8px; justify-items: center; align-content: center; color: var(--muted) }
+.empty b { color: var(--text); font-size: 18px }
+.empty .btn { margin-top: 12px }
+#load { height: 100%; min-height: 70vh } #load small { min-height: 1.5em }
+.spin { width: 32px; height: 32px; margin-bottom: 8px; border-radius: 50%; border: 3px solid var(--ink); border-block-start-color: transparent; animation: spin .8s linear infinite }
+
+/* الدخول */
+#login { min-height: 100dvh; max-width: 430px; margin: auto; padding: 32px 24px; display: grid; gap: 18px; align-content: center; justify-items: center; text-align: center }
+#login h1 { font-size: 34px }
+#login p { color: var(--muted); text-wrap: pretty }
+#login .small a { color: var(--text) }
+.google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 56px; margin: 10px 0 4px; border-radius: 16px; background: #fff; color: #1f1f1f; font-weight: 600; border: 1px solid #747775 }
+#login.busy .google { opacity: .5; pointer-events: none }
+.get { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; border-radius: 16px; border: 1px solid var(--muted); color: var(--text); font-weight: 600; text-decoration: none }
+.get:hover { background: var(--soft) }
+h1 .rel { font-size: .55em; font-weight: 500; color: var(--muted) }
+
+/* الهيكل: التنقل على جنب في الكمبيوتر، وتحت في الهاتف */
+#app.in { display: grid; grid-template: 'nav head' 72px 'nav main' 1fr / 104px minmax(0, 1fr); height: 100dvh }
+nav { grid-area: nav; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px; overflow: hidden auto; scrollbar-width: none; background: var(--card); border-inline-end: 1px solid var(--line) }
+nav img { border-radius: 11px; margin-bottom: 14px }
+nav > * { flex-shrink: 0 } nav button { display: grid; justify-items: center; align-content: center; gap: 4px; width: 84px; height: 68px; border-radius: 16px; color: var(--muted); font-size: 14px; line-height: 1.3 }
+nav button:hover { color: var(--text) }
+nav button[aria-current=page] { background: var(--soft); color: var(--text); font-weight: 600 }
+header { grid-area: head; display: flex; align-items: center; gap: 4px; padding: 0 max(24px, (100% - var(--page)) / 2) 0 max(16px, (100% - var(--page)) / 2) }
+.mail { color: var(--muted); font-size: 14px; padding: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#status { display: flex; align-items: center; gap: 10px; min-height: 46px; font-size: 14px; color: var(--muted); text-align: start }
+#status i { width: 10px; height: 10px; border-radius: 50%; background: var(--lak); flex: none }
+#status[data-s=loading] i, #status[data-s=saving] i { background: none; border: 2px solid var(--ink); border-block-start-color: transparent; animation: spin .8s linear infinite }
+#status[data-s=offline] i, #status[data-s=expired] i, #status[data-s=full] i { background: var(--alek) }
+#again { margin-inline-start: 12px; min-height: 40px }
+@keyframes spin { to { rotate: 1turn } }
+#main { grid-area: main; min-height: 0; overflow: auto; scrollbar-gutter: stable; position: relative; padding: 0 max(24px, (100% - var(--page)) / 2) 24px }
+.col { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) }
+.col > h1:not(:first-child) { margin-top: 18px }
+.col > h2 { margin-bottom: -4px }
+.bar { display: flex; align-items: center; gap: 8px; min-height: 48px }
+
+/* الدفتر: الأشخاص على اليمين وكشف الحساب على ورقة جنبهم */
+.v-people { display: grid; grid-template-columns: minmax(330px, 400px) minmax(0, 1fr); gap: 20px; overflow: hidden !important }
+.side { display: flex; flex-direction: column; gap: 14px; min-height: 0 }
+.sum { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border-radius: 22px; overflow: hidden; flex: none }
+.sum > div { display: grid; gap: 2px; padding: 14px 20px 16px; align-content: start }
+.sum .net { grid-column: 1 / -1; border-bottom: 1px solid var(--line); color: var(--muted) }
+.sum .net .m { font-size: 34px; line-height: 1.35; color: var(--text) }
+.sum .m { font-size: 19px }
+.sum > div:last-child { border-inline-start: 5px double var(--margin) }
+.sum > div { --hue: var(--lak); background: color-mix(in srgb, var(--hue) 14%, var(--card)) } .sum > .net { --hue: var(--gave) } .sum > div:last-child { --hue: var(--alek) }
+.find { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding-inline: 16px 4px; min-height: 54px; color: var(--muted); flex: none }
+.find:focus-within { border-color: var(--ink) }
+.find input { flex: 1; min-height: 52px; outline: 0; color: var(--text); border-radius: 0 }
+.find .icon { color: var(--text) }
+::placeholder { color: var(--muted); opacity: 1 }
+::-webkit-search-cancel-button { display: none }
+.people { overflow: auto; background: var(--card); border-radius: 20px; min-height: 0 }
+.row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 10px 20px; text-align: start; border-radius: 0; border-top: 1px solid var(--line) }
+.row:first-child, h2 + .row { border-top-color: transparent }
+button.row:hover, .row[aria-current=true] { background: var(--soft) } button.row.hue:hover, tr.hue:hover { background: color-mix(in srgb, var(--hue) 22%, var(--card)) }
+.people > .row[aria-current=true] { outline: 2px solid var(--ink); outline-offset: -2px }
+.row:focus-visible { outline-offset: -3px }
+.mid { flex: 1; min-width: 0; display: grid }
+.mid b, .mid i { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.row i { font-style: normal }
+.mid i, .amt > i { font-size: 13.5px; color: var(--muted) } .amt > i.age, small.age, .now em { color: var(--age) }
+.mid i.alek { color: var(--alek) } .mid i.lak { color: var(--lak) }
+.amt { display: grid; text-align: end; flex: none }
+.av { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font-size: 15px; font-weight: 600; flex: none }
+[aria-current=true] .av { background: var(--sunk) }
+.card.list { padding: 0; overflow: hidden }
+
+.paper { background: var(--card); border-radius: 22px; padding: 14px 24px 24px; overflow: auto; min-height: 0 }
+.paper > .bar { position: sticky; top: -14px; background: var(--card); padding: 10px 0; z-index: 2 }
+.paper .icon.only { display: none }
+.paper > .empty { height: 100% }
+.phone { color: var(--muted); font-size: 14px; margin-top: -8px }
+/* أول صف في الدفتر: الرصيد الحالي. ثابت فوق، ومقفول بخطين زي أي رصيد في دفتر حسابات */
+.now { position: sticky; top: 46px; z-index: 1; display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; align-items: center; margin-top: 16px; padding: 12px 0 13px; background: var(--sunk); border-radius: 16px 16px 0 0; border-bottom: 5px double var(--margin) }
+.now::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 65.5px; border-inline-end: 5px double var(--margin) }
+.now .ar { grid-row: 1 / 3; margin-inline-start: 9px; color: var(--text) } .now.lak .ar { color: var(--lak) } .now.alek .ar { color: var(--alek) }
+.now .mid { padding-inline-start: 20.5px } .now .mid b { color: var(--text) } .now > .m { padding-inline: 12px }
+.now strong { font: 600 17px/1.6 Alexandria, Plex, sans-serif; color: var(--muted) } .now.lak strong, .now.lak .huge { color: var(--lak) } .now.alek strong, .now.alek .huge { color: var(--alek) } .now em { font: 600 14px Plex, sans-serif; margin-inline-start: 10px }
+.huge { font-size: 34px; line-height: 1.35 }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .pair:has(> .to[hidden]) { grid-template-columns: 1fr }
+.paper > .pair { max-width: 420px; margin-top: 12px }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+th { text-align: start; font-weight: 400; font-size: 14px; color: var(--muted); padding: 8px 12px }
+td { padding: 11px 12px; border-top: 1px solid var(--line); vertical-align: middle }
+tbody tr { cursor: pointer } tbody tr:hover { background: var(--soft) } tr:focus-visible { outline-offset: -2px }
+td small { display: block }
+/* خط الهامش الأحمر بعد السهم، زي صفحة الدفتر */
+.a { width: 68px; padding-inline: 4px 14px } td.a, th.a { border-inline-end: 5px double var(--margin) }
+.d { white-space: nowrap; width: 1%; color: var(--muted); padding-inline-start: 18px }
+.t { overflow-wrap: anywhere } .t .ic { width: 18px; height: 18px; margin-inline-start: 8px; vertical-align: -4px }
+.n { text-align: end; white-space: nowrap; width: 1%; min-width: 120px } .n .m { font-size: 18px }
+td.r { color: var(--muted) }
+.rb { display: none !important }
+.tot { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 2px 18px; padding-inline-start: 20.5px; font-size: 14px; color: var(--muted) }
+.memo { display: flex; align-items: flex-start; gap: 6px; min-height: 34px; padding: 6px 0; border-radius: 8px; text-align: start; font-size: 14.5px; white-space: pre-line } .memo .ic, .mm .ic { width: 17px !important; height: 17px !important; margin: 3px 0 0 !important; color: var(--muted) } .memo.none { color: var(--muted) } .memo:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px }
+.mid .mm { display: flex; gap: 6px; color: var(--text) }
+.what { display: flex; align-items: center; gap: 14px } .what i { font-style: normal; font-size: 14px; color: var(--muted) }
+
+/* المصاريف والرصيد المتاح */
+.card.wal { --hue: var(--lak); padding: 0; overflow: hidden; background: color-mix(in srgb, var(--hue) 14%, var(--card)) } .wal .big { color: var(--lak) } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px; padding: 14px 20px } .top span:not(.m) { color: var(--muted) }
+.cells { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border-top: 1px solid var(--line) }
+.cells button { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; min-height: 76px; padding: 0; text-align: start; border-radius: 0; background: color-mix(in srgb, var(--lak) 14%, var(--card)) } .cells button:hover { background: color-mix(in srgb, var(--lak) 22%, var(--card)) }
+.src { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 13px; background: color-mix(in srgb, var(--lak) 22%, transparent); color: var(--lak) !important } .src.acct-vf { background: #e60000; color: #fff !important; border-radius: 50% } .src.acct-ipn { background: #5b2e91; color: #fff !important } .src:is(.acct-etis, .acct-orange, .acct-we) > * { display: none } .src:is(.acct-etis, .acct-orange, .acct-we)::after { font: 700 15px/1 system-ui, sans-serif; direction: ltr } .src.acct-etis { background: #7a0019; color: #fff !important } .src.acct-etis::after { content: 'e&' } .src.acct-orange { background: #ff7900; color: #000 !important } .src.acct-orange::after { content: 'OR' } .src.acct-we { background: #5c2d91; color: #fff !important } .src.acct-we::after { content: 'WE' } .cells b.mid { display: block } .cells button:focus-visible { outline-offset: -3px }
+.cells span:not(.m) { color: var(--muted); font-size: 14px } .cells b { font-weight: 500 }
+/* كل مصدر نصّين: المصدر بأيقونته، وقصاده رصيده بخط فاصل */
+.cells button > span.who, .cells button > span.bal { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 14px; color: var(--text); font-size: inherit } .cells .src { width: 36px; height: 36px } .m.bare i { display: none } .cells button > span.bal { border-inline-start: 1px solid var(--line) } .cells b { color: var(--text) } .cells button.more { padding: 10px 20px; min-height: 60px }
+/* رصيد جديد: المصادر الجاهزة زراير صغيرة فوق الاسم */
+.adds { display: flex; flex-wrap: wrap; gap: 8px } .adds button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font-size: 14px } .adds button:hover { background: var(--sunk) } .cells .m { font-size: 19px } .cells .more { display: flex; align-items: center; gap: 8px; color: var(--muted) }
+.why { color: var(--muted); font-size: 14px; text-wrap: pretty } .why:empty { display: none } .unit { align-self: center; padding: 0 12px; color: var(--muted) }
+.two small, .cats b small { color: var(--muted); font-weight: 400; font-size: 14px } .cats b small { display: block }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px } .two .card { display: grid; color: var(--muted) }
+.big { font-size: 28px; color: var(--text) }
+.cats { display: grid; gap: 16px } .cats > div:not(.seg) { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px } .cats > .seg { background: var(--sunk) }
+.cats u, .prog u { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: var(--sunk); overflow: hidden; text-decoration: none; display: block }
+.cats s, .prog s { display: block; height: 100%; border-radius: 5px; background: var(--ink) } .cats s { background: var(--spend) }
+.cats small { grid-column: 1 / -1 }
+.prog { display: grid; gap: 10px }
+
+.cards .row > button.mid { text-align: start; min-height: 48px; align-content: center } .cards button.mid .ic { width: 15px; height: 15px; vertical-align: -2px; opacity: .8 }
+
+/* الطلبات */
+/* طلبات البيت: كل قسم كارت بلونه وأيقونته، والتقدم فوقهم بصبغة أقوى وإطار */
+.shops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; align-items: start }
+.shops .sec { display: flex; align-items: center; gap: 10px; padding: 12px 16px 2px; border-top: 0; color: var(--text); font-size: 15px }
+.shops .sec .ic { width: 36px; height: 36px; padding: 7px; border-radius: 12px; color: var(--hue); background: color-mix(in srgb, var(--hue) 20%, transparent) } .shops .sec b { flex: 1 } .shops .sec em { font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--muted) }
+.shops .row { border-top: 0; min-height: 62px } .shops .card { padding-bottom: 4px }
+.prog.hero { border-radius: 22px; background: color-mix(in srgb, var(--income) 18%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--income) 50%, transparent) }
+.row em { font-style: normal; font-weight: 600; font-size: 14px; background: var(--sunk); border-radius: 8px; padding: 3px 10px }
+.s1 b { text-decoration: line-through; color: var(--muted) }
+.marks { display: flex; gap: 4px; background: var(--sunk); padding: 4px; border-radius: 14px; color: var(--muted) }
+.marks button { display: grid; place-items: center; width: 50px; height: 44px; border-radius: 11px } .marks button:hover { color: var(--text) }
+.marks [aria-pressed=true] { background: var(--ink); color: var(--on) } .marks [aria-pressed=true][data-s='3'] { background: var(--alek) }
+.sec { padding: 12px 20px 0; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line) } .sec:first-child { border-top: 0 } .sec + .row { border-top: 0; min-height: 62px }
+.row .icon { margin-inline-end: -10px }
+
+/* الحوارات */
+dialog { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); border: 1px solid var(--line); border-radius: 24px; background: var(--bg); color: inherit; padding: 22px }
+dialog::backdrop { background: #000a }
+dialog form { display: grid; gap: 14px }
+dialog h2 { margin: 0; font-size: 20px }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; background: var(--card); padding: 4px; border-radius: 16px }
+.seg span { display: grid; place-items: center; min-height: 44px; border-radius: 12px; cursor: pointer; color: var(--muted) }
+.seg input { position: absolute; opacity: 0; pointer-events: none }
+.seg :checked + span { background: var(--ink); color: var(--on); font-weight: 600 }
+.seg :focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px }
+.amount { display: grid; grid-template-columns: 1fr auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding-inline-end: 8px } .amount:focus-within { border-color: var(--ink) }
+.amount input { font: 700 32px/1.4 Alexandria, sans-serif; min-height: 68px; padding: 0 18px; outline: 0; width: 100% }
+#calc { font: 600 18px Alexandria, sans-serif; color: var(--muted); margin: -6px 18px 0 } #calc:empty { display: none }
+.f { display: grid; gap: 5px; font-size: 14px; color: var(--muted); min-width: 0 }
+.f input, .f select, .amount select { background: var(--card); border: 1px solid var(--line); min-height: 50px; padding: 0 14px; width: 100%; font-size: 16px; color: var(--text); border-radius: 14px; outline: 0 } .f :focus { border-color: var(--ink) }
+.f textarea { font: inherit; font-size: 16px; line-height: 1.6; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; resize: vertical; outline: 0; field-sizing: content; max-height: 40dvh }
+.amount select { width: auto; border: 0; align-self: center; background: var(--sunk) }
+.f select, .amount select { appearance: none; padding-left: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 14px center; background-size: 16px }
+option { background: var(--card); color: var(--text) }
+.photo { display: flex; gap: 10px; flex-wrap: wrap } .photo label { cursor: pointer } .photo label:focus-within { outline: 2px solid var(--ink) }
+.shot { width: 100%; border-radius: 14px }
+.foot { display: flex; gap: 10px; margin-top: 4px; position: sticky; bottom: -22px; margin-inline: -22px; margin-bottom: -22px; padding: 12px 22px 22px; background: var(--bg) } .foot .btn:first-child { flex: 1 }
+#toast { position: fixed; inset: auto 0 28px; margin: auto; width: max-content; max-width: calc(100vw - 32px); display: flex; gap: 18px; align-items: center; background: var(--ink); color: var(--on); border-radius: 16px; padding: 13px 20px; font-weight: 600; visibility: hidden; opacity: 0; translate: 0 12px; transition: .18s; z-index: 9 }
+#toast.on { visibility: visible; opacity: 1; translate: 0 0 } #toast button { text-decoration: underline; text-underline-offset: 5px; min-height: 32px; white-space: nowrap }
+.nojs { padding: 48px 24px; text-align: center }
+.doc { max-width: 68ch; margin: auto; padding: 48px 24px; display: grid; gap: 12px } .doc h1 { font-size: 28px } .doc h2 { margin: 20px 0 0; font-size: 19px } .doc p, .doc li { color: var(--muted) } .doc a { color: var(--text) } .doc ul { margin: 0; padding-inline-start: 22px; display: grid; gap: 8px } .doc img { border-radius: 14px }
+
+/* الرسايل */
+nav button { position: relative } nav button[data-n]:not([data-n=""])::after { content: attr(data-n); position: absolute; top: 6px; inset-inline-end: 14px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--alek); color: var(--bg); font: 600 12px/20px Plex, sans-serif }
+.rep { display: grid; gap: 14px } .rep > .seg { background: var(--sunk) } .rep .bar { min-height: 46px } .rep .bar h2 { flex: 1; text-align: center; font-size: 18px; margin: 0 }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px } .three > div { display: grid; gap: 2px; min-width: 0; padding: 12px 14px; border-radius: 16px; background: var(--sunk) } .three span { font-size: 14px; color: var(--muted) } .three .m { font: 600 20px/1.4 Alexandria, Plex, sans-serif }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start } .duo h2, .accts h2 { font-size: 16px; margin: 0 } .cats s.in { background: var(--income) }
+.accts { display: grid; gap: 4px } .arow { display: flex; align-items: center; gap: 12px; min-height: 58px } .arow .amt > span { font-size: 14px; color: var(--muted) }
+.chips { display: flex; flex-wrap: wrap; gap: 8px } .chips button { min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--card); color: var(--chip, var(--muted)); font-size: 14.5px } .chips button:hover { color: var(--chip, var(--text)) } .chips [aria-pressed=true] { background: var(--chip, var(--ink)); color: var(--on); font-weight: 600 }
+/* كل نوع بلونه زي البرنامج: استلام أخضر، تحويل أحمر، سحب بلون التحويل بين الأرصدة، دفع أصفر */
+.chips [data-k=in] { --chip: var(--lak) } .chips [data-k=out] { --chip: var(--alek) } .chips [data-k=cash] { --chip: var(--move) } .chips [data-k=pay] { --chip: var(--gave) }
+.cards > .row:not(.hue) { background: var(--card) } .mid i.wait { color: var(--gave) }
+/* حسب الرقم وحسب المبلغ: كارت بيتفتح على عملياته */
+.mgrp { display: grid; gap: 14px } .mhead { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; text-align: start; border-radius: 12px }
+.mhead b { font-size: 16.5px } .mhead .ic { color: var(--muted) } .mhead[aria-expanded=true] .ic { transform: rotate(180deg) } .mgrp > .cards { padding: 0 } .mgrp > .cards:empty { display: none }
+.mwait { display: grid; gap: 10px } .mwait > b { color: var(--gave); font-size: 14.5px } .mwait small { color: var(--muted) } .mwait .opts { display: flex; flex-wrap: wrap } .mwait .opts .btn { flex: 1 1 150px }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px } .opts .btn { white-space: normal; text-align: center; line-height: 1.35 }
+.split { display: grid; gap: 6px; background: var(--card); border-radius: 14px; padding: 12px 14px } .split > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--muted) } .split > div > .m { font-weight: 600; color: var(--text) } .split > div > .m.lak { color: var(--lak) } .split > div > .m.alek { color: var(--alek) }
+@media (max-width: 700px) { .duo { grid-template-columns: 1fr } .three { gap: 6px } .three > div { padding: 10px } .three .m { font-size: 16px } .three .m i { display: none } }
+@media (max-width: 900px) {
+  #app.in { display: block; height: auto; padding-bottom: calc(76px + env(safe-area-inset-bottom)) }
+  header { padding: 6px 16px; flex-wrap: wrap } .mail { order: 8; flex: 1 1 auto; min-width: 0; padding: 0; text-align: start; unicode-bidi: plaintext } header .link { order: 9 } header::after { content: ''; order: 7; flex-basis: 100% }
+  nav { position: fixed; inset: auto 0 0; z-index: 4; flex-direction: row; justify-content: space-around; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line) } nav img { display: none } nav button { flex-shrink: 1; width: calc(100% / 8); height: 60px; font-size: 11.5px; padding: 0 }
+  #main { padding: 0 16px 16px; overflow: visible }
+  .v-people { display: block; overflow: visible !important } .side { display: flex } .paper { display: none; overflow: visible; padding: 8px 16px 18px }
+  .has-who .side { display: none } .has-who .paper { display: block } .paper .icon.only { display: inline-grid; margin-inline-start: -10px } .paper > .bar { position: static; padding: 4px 0 }
+  .n { min-width: 0 } td { padding: 11px 8px } th { display: none } .a { width: 54px; padding-inline: 0 10px } .r, td.d { display: none } .t { padding-inline-start: 14px } .rb { display: block !important } .huge { font-size: 25px } .now { top: 62px; grid-template-columns: 54px minmax(0, 1fr) auto } .now::before { inset-inline-start: 51.5px } .now .ar { margin-inline-start: 0 } .now .mid, .tot { padding-inline-start: 16.5px } .now > .m { padding-inline: 8px }
+  .row { padding: 10px 16px } .sec { padding-inline: 16px } .card { padding: 14px 16px } .two { gap: 10px } .big { font-size: 21px }
+  dialog { margin: auto auto 0; width: 100%; max-width: none; border-radius: 24px 24px 0 0; border-width: 1px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)) }
+  .foot { bottom: calc(-18px - env(safe-area-inset-bottom)); margin: 0 -16px calc(-18px - env(safe-area-inset-bottom)); padding: 12px 16px calc(18px + env(safe-area-inset-bottom)) }
+  #toast { bottom: calc(88px + env(safe-area-inset-bottom)) }
+}
+@media (max-width: 560px) { .v-money .bar, .v-shop .bar { flex-wrap: wrap } .v-money .grow, .v-shop .grow { display: none } .v-money .bar h1 { flex: 1 1 50%; text-align: center } .v-shop .bar h1 { flex: 1 0 100% } .v-money .bar .btn, .v-shop .bar .btn { flex: 1 1 40% } .marks button { width: 46px } .v-dates .row { flex-wrap: wrap } .v-dates .row .btn { width: 100% } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important } #status i, .spin { animation-duration: 2.4s !important } }
+@media print { :root, [data-theme] { --bg: #fff; --card: #fff; --text: #000; --muted: #444; --line: #bbb; --lak: #000; --alek: #000 } nav, header, .side, .pair, .paper .icon, .memo, .sms, .tie, .scr, #toast { display: none !important } .prt { display: inline } .hue, .hue > * { background: none !important; box-shadow: none !important } #app.in, #main, .paper { display: block !important; height: auto; overflow: visible !important; padding: 0 } }
+
+/* «كانت معاملة واتسددت» في فورم الرسالة */
+.tick { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 15px; color: var(--text); cursor: pointer } .tick input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--ink) } .tick small { display: block; color: var(--muted); font-size: 13px }
+/* الدوسة على تصنيف بتصفّي اللي تحت */
+.cats > .mrow { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; width: calc(100% + 16px); text-align: start; background: none; border: 0; padding: 8px; margin: -8px; border-radius: 14px; color: inherit; font: inherit; cursor: pointer } .cats > .mrow:hover { background: var(--sunk) } .cats > .mrow[aria-pressed=true] { background: var(--sunk); box-shadow: inset 0 0 0 2px var(--ink) } .cats > .mrow:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.mcx { display: inline-flex; align-items: center; gap: 6px; justify-self: start; width: fit-content; margin: 0 0 10px }
+/* الفواتير اللي فات ميعادها على «عليك»: وميض هادي لو الحركة مسموحة، وإلا لون ثابت */
+.sum .late { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 36px; margin: 4px -8px 0; padding: 4px 8px; border: 0; border-radius: 10px; background: none; color: var(--alek); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer } .sum .late:hover { background: var(--sunk) } .sum .late:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px } .sum .late .ic { width: 16px; height: 16px }
+@media (prefers-reduced-motion: no-preference) { .blink { animation: blink 1.6s ease-in-out infinite } }
+@keyframes blink { 50% { opacity: .35 } }
+/* نسخ واتصال تحت نص الرسالة، وضبط السجل، والرسايل الشبه بعد التسجيل */
+.tools { display: flex; flex-wrap: wrap; gap: 8px } .tools .btn { flex: 0 1 auto; min-height: 40px; padding-block: 6px; font-size: 14px } .tools .ic { width: 17px; height: 17px } .tools a.btn { text-decoration: none }
+.recs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px } .recs .btn { min-height: 40px; font-size: 14px }
+.alike { max-height: 46vh; overflow: auto; padding: 0 } .alike .row { min-height: 58px; cursor: pointer } .alike input { width: 20px; height: 20px; flex: none; accent-color: var(--ink) }
+
+/* «بدون رسوم» قصاد خانة السحب */
+.nofee { display: flex; gap: 8px; align-items: end } .nofee .f { flex: 1 }
+.nofee .nf { min-height: 50px; padding: 0 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: var(--text); font-size: 14px; white-space: nowrap }
+.nofee .nf[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--on); font-weight: 600 }
+.why.alek { color: var(--alek) }
+/* عرض واحد لكل الصفحات: الإطار في النص والزيادة على الجنبين */
+:root { --page: 1200px }
+/* الرئيسية: كل حاجة في كارت، والكارت كله زرار بيفتح صفحته */
+.dot { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 13px; background: color-mix(in srgb, var(--hue, var(--ink)) 22%, transparent); color: var(--hue, var(--text)) } .dot.back { --hue: var(--lak) }
+.homes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)) }
+.card.home { display: grid; align-content: start; gap: 6px; width: 100%; min-height: 168px; text-align: start; color: var(--text); font: inherit; border: 1px solid transparent }
+button.card.home:hover { background: color-mix(in srgb, var(--ink) 6%, var(--card)) } button.card.home:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.card.home.warn { border-color: color-mix(in srgb, var(--alek) 55%, transparent) } .card.home.wide { grid-column: 1 / -1; min-height: 0 } .card.home.list { padding: 16px 0 0 } .card.home.list .hd { padding: 0 20px 6px }
+.hd { display: flex; align-items: center; gap: 12px; margin-bottom: 4px } .hd b { font-size: 16px }
+.card.home .big { font-size: 26px } .card.home b.big { font: 600 20px/1.5 Alexandria, Plex, sans-serif } .card.home > small { color: var(--muted); font-size: 14px }
+.card.home u { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; display: block; margin-top: 6px } .card.home s { display: block; height: 100%; border-radius: 4px; background: var(--ink) }
+/* سطر اسم وقصاده مبلغ، وتحت الاسم تفصيلة صغيرة */
+.ln { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; font-size: 14.5px; color: var(--text) }
+:where(.ln > span:first-child) { display: grid; color: var(--muted) } .ln small { font-size: 12.5px; color: var(--muted); font-weight: 400 } .ln > span:not(.m):last-child:not(:first-child) { display: grid; justify-items: end; text-align: end }
+.ln.b { font-weight: 700 } :where(.ln.b > span:first-child) { color: var(--text) }
+/* المشاريع: الكارت اللي فوق بلون الأرباح، وكل مشروع بلونه وأيقونته */
+.pjsum { padding: 0; overflow: hidden; background: color-mix(in srgb, var(--lak) 14%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--lak) 45%, transparent) }
+.pjsum .hd { padding: 14px 20px 0; --hue: var(--lak) } .pjsum > .m.big { display: block; padding: 2px 20px 0; color: var(--lak) } .pjsum > small { display: block; padding: 0 20px 12px; color: var(--muted); font-size: 14px }
+.pjsum .ln, .pjhero .ln, .card.list > .ln { padding: 10px 20px; min-height: 50px; border-top: 1px solid var(--line) }
+.pjs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) }
+.card.pj { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; text-align: start; color: var(--text); font: inherit; background: color-mix(in srgb, var(--hue) 14%, var(--card)); box-shadow: inset -4px 0 0 var(--hue) }
+.card.pj:hover { background: color-mix(in srgb, var(--hue) 20%, var(--card)) } .card.pj:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.pj .mid b, .pj .mid i, .pj .mid em { white-space: normal } .pj .mid em { font-style: normal; font-weight: 600; font-size: 14px }
+.pj .end, .card.list .amt { display: grid; justify-items: end; gap: 2px; flex: none } .pj .end i, .card.list .amt i { font-style: normal; font-size: 13px; color: var(--muted) }
+.pjinfo { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14.5px }
+.pjhero { padding: 0; overflow: hidden; background: color-mix(in srgb, var(--hue) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--hue) 40%, transparent) }
+.pjhero > .ln:first-child { border-top: 0 } .pjhero hr { border: 0; border-top: 1px solid var(--line); margin: 0 } .pjhero hr + .ln { border-top: 0 }
+.pjhero .back { display: grid; gap: 6px; padding: 6px 20px 14px } .pjhero .back small { color: var(--muted); font-size: 13.5px }
+.pjhero .back u { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; display: block } .pjhero .back s { display: block; height: 100%; border-radius: 4px; background: var(--lak) }
+.proj .pair .btn, .btn.wide { width: 100% } .bar.sub { margin-top: 10px } .bar.sub h2 { margin: 0 8px }
+/* رصيد المشروع في كارت الرصيد المتاح */
+.cells button.pjc { background: color-mix(in srgb, var(--hue) 16%, var(--card)) } .cells button.pjc:hover { background: color-mix(in srgb, var(--hue) 24%, var(--card)) } .cells .dot { width: 36px; height: 36px; border-radius: 11px }
+/* فورم المشروع: الألوان والاختيارات */
+.hues { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px } .hues label { position: relative; height: 40px; border-radius: 12px; background: var(--hue); cursor: pointer }
+.hues input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer } .hues label:has(:checked) { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink) } .hues label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 5px }
+.lbl { font-size: 14px; color: var(--muted); margin-bottom: -8px } .chk { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer } .chk input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink) }
+.acts .row { min-height: 64px } dialog .card.list .row[aria-pressed=true] { background: color-mix(in srgb, var(--lak) 12%, transparent) }
+/* شاشات قصيرة: سبع أقسام في الشريط الجانبي من غير ما يطلع بره */
+@media (min-width: 901px) and (max-height: 720px) { nav { gap: 4px; padding-block: 10px } nav img { margin-bottom: 6px; width: 38px; height: 38px } nav button { height: 58px } }
+@media (max-width: 900px) { .card.pj { padding: 12px 14px } .pjsum .ln, .pjhero .ln, .card.list > .ln { padding-inline: 16px } .pjsum .hd, .pjsum > .m.big, .pjsum > small { padding-inline: 16px } .homes { gap: 10px } .card.home { min-height: 0 } nav button[data-n]:not([data-n=""])::after { inset-inline-end: 2px } }
+
+/* سطر عملية في الاسترداد: المبلغ قصاد الاسم، ونص الرسالة بيتفتح تحته */
+.ramt { display: flex; gap: 8px } .ramt span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis } .ramt em { font-style: normal; font-variant-numeric: tabular-nums }
+.rsms { padding: 0 16px 10px; color: var(--muted); font-size: 13px } .rsms summary { cursor: pointer; min-height: 32px; display: flex; align-items: center } .rsms p { margin: 4px 0 0; color: var(--text); white-space: pre-wrap; user-select: text }
+.wal .tot { display: flex; flex-direction: column; align-items: flex-end } .wal .tot small { color: var(--muted); font-size: 13px }
+
+/* المشاركة مع أهل البيت */
+.card.row.hs, .card.row.hq { border-top: 0; border-radius: 20px; margin-bottom: 12px } .hs { color: var(--text); font: inherit } .hq { flex-wrap: wrap }
+.hq .mid { flex: 1 1 200px } .hq .mid b, .hq .mid i { white-space: normal; overflow-wrap: anywhere } .pair2 { display: flex; gap: 8px }
+.doc2 { display: grid; gap: 10px; justify-items: start } .doc2 p { margin: 0; text-wrap: pretty } .v-house .row .btn { flex: none }
+@media (max-width: 560px) { .v-house .bar { flex-wrap: wrap } .v-house .grow { display: none } .v-house .bar h1 { flex: 1 0 100% } .v-house .bar .btn, .hq .pair2, .hq .pair2 .btn { flex: 1 1 40% } .hq .pair2 { flex-basis: 100% } }
+.v-house .mid i[dir=ltr] { text-align: end }
+.asks .own { display: none }
+.mate small { color: var(--muted) }
+.hsum { padding: 6px 0 14px; display: grid } .hsum .ln { margin: 0; padding: 8px 20px; min-height: 46px } .hsum .ln + .ln { border-top: 1px solid var(--line) } .hsum .why { margin: 0; padding: 0 20px 8px } .hsum > .btn, .hsum > .pair2 { margin: 8px 20px 0 }
+.mid b.wrap { white-space: normal; overflow-wrap: anywhere }
+.hsum h3 { margin: 0; padding: 14px 20px 4px; font-size: 1rem; border-top: 1px solid var(--line) }
+.shows { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 12px; max-height: 45vh; overflow: auto }
+#dlg:has([value="*"]:checked) .shows { display: none }
+button.mid { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: start; cursor: pointer } .ln.opn { width: 100%; background: none; border: 0; border-top: 1px solid var(--line); color: inherit; font: inherit; text-align: start; cursor: pointer }
+.pay.hot { box-shadow: inset 0 0 0 2px var(--gave) } .pay .mid b { font-size: 17px } .pay .amt { font-size: 20px }
+.netw { display: inline-flex; align-items: center; gap: 8px; justify-self: start; align-self: start; padding: 6px 12px; border-radius: 14px; font-size: 13.5px; background: color-mix(in srgb, currentColor 15%, transparent) } .netw .ic { width: 18px; height: 18px } .netw .m { font-weight: 700 }
+.bar.one h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .bar.one > button { flex: none }
+@media (max-width: 560px) { .v-house .bar.one { flex-wrap: nowrap } .v-house .bar.one h1 { flex: 1 1 0; min-width: 0; font-size: 22px } }
+@media (max-width: 420px) { nav button { width: auto; flex: 1; min-width: 0; font-size: 12px } nav button[data-n]:not([data-n=""])::after { top: 0; inset-inline-end: 0 } }
+
+
+/* صور الأشخاص */
+.av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover } .mini { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-inline-end: 6px; flex: none } .mini.md { width: 40px; height: 40px; margin: 0 }
+.pick { position: relative; display: grid; width: 44px; cursor: pointer; flex: none } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer } .pick .ic { position: absolute; inset-block-end: -4px; inset-inline-end: -4px; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--ink); color: var(--on) } .pick:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 50% }
+/* تحت الأرصدة: إضافة مصدر وإظهار المخفي في سطر صغير */
+.tiny { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 8px } .tiny button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 10px; color: var(--muted); font-size: 13.5px; max-width: 100% } .tiny button:hover { color: var(--text); background: var(--soft) } .tiny span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .tiny .ic { width: 16px; height: 16px; flex: none }
+/* بيتنا: + بيفتح الأربع زراير، والراتب سطر واحد */
+.hplus { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px } .hplus[hidden] { display: none } .plus { background: var(--ink); color: var(--on) } .plus .ic { transition: transform .15s } .plus[aria-expanded=true] .ic { transform: rotate(45deg) }
+.pay.card.row { padding: 8px 14px; gap: 10px; min-height: 0 } .pay .mid b { font-size: 15px } .pay .amt { font-size: 17px } @media (max-width: 560px) { .pay .pair2 { flex-basis: 100% } .pay .pair2 .btn { flex: 1 } }
+.lnk { color: var(--muted); font-size: 12.5px; min-height: 28px; padding: 0 6px; text-decoration: underline; text-underline-offset: 3px } .lnk:hover { color: var(--text) } .lnks { display: flex; flex: none } .again { flex: none }
+.home .hd .btn { min-height: 36px } .mvs { padding: 14px 16px; margin-bottom: 12px } .mvs .m.lak { color: var(--lak) } .mvs .m.alek { color: var(--alek) }
+@media (max-width: 560px) { .v-house .bar .icon { flex: none } .v-house .bar h1 { flex: 1 } .hplus .btn { flex: 1 1 40% } .row:has(.again) { flex-wrap: wrap } }
+
+/* العنوان ثابت فوق، والقوايم اللي فوقه بتختفي مع السكرول */
+#app.in { transition: grid-template-rows .18s } #app.tuck { grid-template-rows: 0 1fr } #app.tuck header { visibility: hidden; overflow: hidden }
+.col > h1:first-child, .col > .bar:first-child { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-block: 6px }
+/* رسايل جديدة بالأخضر على الشمال، واللي مستني قرار بالأحمر على اليمين */
+nav button[data-m]:not([data-m=""])::before, .msgb[data-m]::after { content: attr(data-m); position: absolute; top: 6px; inset-inline-start: 14px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--lak); color: var(--bg); font: 600 12px/20px Plex, sans-serif; text-align: center }
+.msgb { position: relative } .msgb[data-m]::after { top: 2px; inset-inline-start: 0 }
+@media (max-width: 900px) { nav button[data-m]:not([data-m=""])::before { inset-inline-start: 2px } } @media (max-width: 420px) { nav button[data-m]:not([data-m=""])::before { top: 0; inset-inline-start: 0 } }
+.by { display: block; font-size: 12.5px; line-height: 1.4; font-weight: 600 } .mid i.ask { display: flex; align-items: center } .mid i.ask .mini { width: 20px; height: 20px }
+.hp { display: flex; align-items: center; gap: 4px }
+.here { font-size: 13px; color: var(--muted) } .here:empty { display: none } .here.live { color: var(--lak); font-weight: 600 } .here.live::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-inline-end: 5px; border-radius: 50%; background: #25d366 }
+.code { display: block; font: 600 17px/1.9 ui-monospace, Consolas, monospace; white-space: pre; letter-spacing: .04em; text-align: center } .row.odd { flex-wrap: wrap } .row.odd .mid i { white-space: normal }
+.hmon { display: flex; align-items: center; justify-content: space-between } .hmon b { font: 600 17px Alexandria, Plex, sans-serif }
+.mons { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px } .mons button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 20px; background: var(--card); color: var(--muted) } .mons [aria-pressed=true] { background: var(--ink); color: var(--on); font-weight: 600 }
+.dayh { padding: 12px 20px 4px; font-size: 13.5px; font-weight: 600; color: var(--muted) } .amt.dim .m { color: var(--muted) }
+
+/* المحادثة: نفس شكل واتساب */
+.chat { --wall: #0b141a; --bar: #202c33; --mine: #005c4b; --other: #202c33; --wtx: #e9edef; --meta: #8e9ba3; --mmeta: #a9cfc7; --blue: #53bdeb; --me: #06cf9c; --go: #00a884; --gotx: #0b141a; display: flex; flex-direction: column; height: 100%; color: var(--wtx) }
+[data-theme=light] .chat { --wall: #efeae2; --bar: #fff; --mine: #d9fdd3; --other: #fff; --wtx: #111b21; --meta: #5f6c74; --mmeta: #55655c; --blue: #027eb5; --me: #128c4b; --go: #008069; --gotx: #fff }
+#main.v-chat { overflow: hidden; padding-bottom: 0; scrollbar-gutter: auto }
+.chat > .bar { flex: none; gap: 10px; min-height: 60px; padding: 6px 8px; background: var(--bar); border-radius: 16px 16px 0 0 } .chat > .bar .av { width: 40px; height: 40px; flex: none }
+.chat .ttl { flex: 1; min-width: 0; display: grid } .chat .ttl h1 { font-size: 17px; line-height: 1.35 } .chat .ttl small { display: flex; gap: 8px; min-width: 0; font-size: 13px; color: var(--meta) } .chat .ttl small > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .chat .ttl .here { flex: none; color: var(--meta) } .chat .ttl .here.live { color: var(--me) } .chat .icon:hover { background: color-mix(in srgb, var(--wtx) 10%, transparent) }
+.ctop { flex: none; display: grid; gap: 8px; padding: 8px; max-height: 42%; overflow: auto; background: var(--bg); color: var(--text) } .ctop .card { margin: 0 }
+.wa { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column-reverse; padding: 10px max(12px, 4%); overscroll-behavior: contain; background: var(--wall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23808a8f' stroke-opacity='.13' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 20h26v18H18zM22 25h18M22 30h11M96 14a13 13 0 1 0 .1 0M96 20v14M92 24h7M132 58l8-10 8 10v12h-16zM26 84c0 8 12 8 12 0 6 3 6 14-6 20-12-6-12-17-6-20zM84 72h22l-3 16H87zM88 72c0-9 14-9 14 0M54 130l10-14 10 14zM112 122h24M112 129h24M112 136h14M20 138a7 7 0 1 0 .1 0M58 52l4 4 8-9'/%3E%3C/svg%3E"); outline-offset: -2px }
+.wm { display: flex; margin-top: 2px } .wm.first { margin-top: 10px } .wm.my { justify-content: flex-end }
+.wb { position: relative; min-width: 84px; max-width: min(78%, 560px); padding: 6px 9px 7px; border-radius: 10px; background: var(--other); box-shadow: 0 1px 1px #0003 } .my .wb { background: var(--mine) }
+.first .wb { border-start-start-radius: 0 } .first .wb::before { content: ''; position: absolute; top: 0; inset-inline-start: -8px; width: 8px; height: 12px; background: inherit; clip-path: polygon(100% 0, 0 0, 0 100%) } .first.my .wb { border-start-start-radius: 10px; border-start-end-radius: 0 } .first.my .wb::before { inset-inline: auto -8px; clip-path: polygon(0 0, 100% 0, 100% 100%) }
+.wb p { font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere } .wb p bdi { white-space: pre-wrap; user-select: text }
+.wt { display: inline-flex; align-items: center; gap: 4px; font: 400 11.5px/16px Plex, sans-serif; color: var(--meta); white-space: pre } .my .wt { color: var(--mmeta) } .wb > .wt { position: absolute; bottom: 4px; inset-inline-end: 9px } .wb p .wt { visibility: hidden; margin-inline-start: 12px; vertical-align: bottom }
+.tk { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round } .tk.read { color: var(--blue) }
+.wx { position: absolute; top: 2px; inset-inline-end: 2px; display: grid; place-items: center; width: 32px; height: 28px; color: var(--meta); opacity: 0; border-radius: 8px; background: radial-gradient(closest-side, var(--other) 60%, transparent) } .my .wx { color: var(--mmeta); background: radial-gradient(closest-side, var(--mine) 60%, transparent) } .wx .ic { width: 18px; height: 18px } .wb:hover .wx, .wx:focus-visible { opacity: 1 }
+@media (hover: none) { .wx { opacity: .75; background: none } .wb p { padding-inline-end: 22px } }
+.hit .wb { filter: brightness(1.35) } [data-theme=light] .hit .wb { filter: brightness(.88) } .wb { transition: filter .25s }
+.wq { display: grid; width: 100%; margin: 0 0 5px; padding: 5px 10px; border-radius: 6px; border-inline-start: 4px solid var(--blue); background: #0000002e; text-align: start; font-size: 13.5px; line-height: 1.5 } [data-theme=light] .wq { background: #0000000f } .wq b { color: var(--blue) } .wq.my { border-color: var(--me) } .wq.my b { color: var(--me) } .wq span { color: var(--meta); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere } .my .wq span { color: var(--mmeta) }
+.wd { display: flex; justify-content: center; margin: 10px 0 4px } .wd span { padding: 5px 12px; border-radius: 8px; background: var(--bar); color: var(--meta); font-size: 12.5px; box-shadow: 0 1px 1px #0002; text-align: center } .wd.lock span { display: flex; align-items: center; gap: 6px; background: color-mix(in srgb, #e8c23f 14%, var(--bar)); color: var(--wtx) } .wd .ic { width: 14px; height: 14px }
+.wp { position: relative; margin: -2px -5px 5px; border-radius: 8px; overflow: hidden; background: #0003 } .wp img { display: block; width: min(330px, 62vw); max-height: 380px; object-fit: cover } .wp .pic { display: grid; place-items: center; min-width: 200px; min-height: 120px; color: var(--meta); font-size: 13.5px } .only .wp { margin: -3px -6px -4px } .only > .wt { padding: 1px 7px; border-radius: 9px; background: #0009; color: #fff } .only .tk.read { color: #53bdeb }
+.up { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; background: #0006; color: #fff } .up button { position: relative; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #000a } .up button::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#fff calc(var(--p) * 100%), #ffffff40 0); mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 0) } .up em { padding: 2px 10px; border-radius: 10px; background: #000a; font: 600 12.5px/1.6 Plex, sans-serif }
+.say { flex: none; display: flex; align-items: flex-end; gap: 8px; padding: 8px; background: var(--wall) } .sayin { flex: 1; min-width: 0; padding: 4px; border-radius: 24px; background: var(--bar) } .sayl { display: flex; align-items: flex-end }
+#hs { flex: 1; min-width: 0; min-height: 42px; max-height: 158px; padding: 9px 14px; border: 0; outline: 0; resize: none; background: none; color: inherit; font: 400 16px/1.5 Plex, 'Segoe UI', sans-serif; field-sizing: content } #hs::placeholder { color: var(--meta) } .sayin:has(#hs:focus-visible) { outline: 2px solid var(--go) }
+.say .icon { width: 42px; height: 42px; border-radius: 50%; color: var(--meta) } .say label.icon { position: relative; cursor: pointer } .say input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0 } .say label:focus-within { outline: 2px solid var(--go) }
+.wsend { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--go); color: var(--gotx) } .wsend:hover { filter: brightness(1.12) }
+.sayq { display: flex; align-items: center; padding: 6px 6px 2px } .sayq .wq { margin: 0; min-width: 0 } .hpic { display: flex; align-items: flex-start; padding: 8px 10px 2px } .hpic img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px }
+.chat > .btn { flex: none; margin: 8px }
+@media (min-width: 901px) { .chat { padding-bottom: 16px } .say { border-radius: 0 0 16px 16px } }
+@media (max-width: 900px) { .chat { position: fixed; inset: 0; z-index: 5; height: auto } .chat > .bar { border-radius: 0; padding-top: max(6px, env(safe-area-inset-top)) } .say { padding-bottom: max(8px, env(safe-area-inset-bottom)) } .wb { max-width: 84% } }
+/* قايمة الاختيارات */
+#pop { position: fixed; inset: auto; margin: 0; padding: 6px; min-width: 210px; max-width: calc(100vw - 16px); border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); box-shadow: 0 8px 28px #0006 } #pop button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 14px; border-radius: 10px; text-align: start } #pop button:hover, #pop button:focus-visible { background: var(--soft); outline: 0 } #pop .ic { width: 20px; height: 20px }
+/* وصلتك فلوس */
+#came { position: fixed; inset: 24px 0 auto; margin: auto; width: min(400px, calc(100vw - 32px)); z-index: 8; display: grid; gap: 14px; padding: 16px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 18px 60px #0009 } #came p { display: flex; align-items: center; gap: 10px } #came p b { flex: 1 } #came p i { font-style: normal; font-size: 13px; color: var(--muted) } #came .cin { display: grid; justify-items: center; gap: 2px; padding: 18px 14px; border-radius: 18px; text-align: center; background: color-mix(in srgb, var(--lak) 16%, var(--card)) } #came .huge { font-size: 34px; color: var(--lak) } #came .cin > b { overflow-wrap: anywhere } #came .ln { justify-content: space-between } #came .btn { flex: 1 } .coin { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 6px; border-radius: 50%; background: var(--lak); color: var(--card) }
+@media (prefers-reduced-motion: no-preference) { #came { animation: came .35s cubic-bezier(.2, .9, .3, 1.2) } #came .coin { animation: coin .6s .15s ease-out both } @keyframes came { from { translate: 0 -40px; opacity: 0 } } @keyframes coin { from { transform: rotateY(-540deg) scale(.5) } } }
+.chat .bar .ttl h1 { font-size: 17px } body:has(#main.v-chat) #toast { bottom: calc(92px + env(safe-area-inset-bottom)) }
+@media (max-width: 560px) { .v-house .chat .bar .ttl h1 { font-size: 17px } .v-shop .bar:has(.msgb) h1 { flex: 1 1 60% } }
